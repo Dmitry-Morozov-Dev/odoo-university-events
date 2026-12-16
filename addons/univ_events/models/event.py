@@ -43,7 +43,8 @@ class UnivEvent(models.Model):
     description = fields.Text(string='Описание')
     state = fields.Selection(
         EVENT_STATES, string='Состояние', default='draft',
-        required=True, readonly=True, copy=False)
+        required=True, readonly=True, copy=False,
+        group_expand='_expand_states')
     registration_ids = fields.One2many(
         'univ.event.registration', 'event_id', string='Регистрации')
     registered_count = fields.Integer(
@@ -83,6 +84,10 @@ class UnivEvent(models.Model):
         registered = set(regs.mapped('event_id').ids)
         for event in self:
             event.is_registered = event.id in registered
+
+    def _expand_states(self, states, domain):
+        # колонки Kanban в порядке жизненного цикла
+        return [key for key, _label in EVENT_STATES]
 
     # ---------- ограничения ----------
 

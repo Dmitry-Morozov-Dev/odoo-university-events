@@ -68,7 +68,7 @@
                                    string="Регистрации"/>
                         </button>
                     </div>
-                    <widget name="web_ribbon" title="Вы зарегистрированы"
+                    <widget name="web_ribbon" title="Вы записаны"
                             bg_color="text-bg-success" invisible="not is_registered"/>
                     <div class="oe_title">
                         <label for="name"/>

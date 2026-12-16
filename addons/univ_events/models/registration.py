@@ -37,7 +37,8 @@ class UnivEventRegistration(models.Model):
         readonly=True, copy=False)
     state = fields.Selection(
         REGISTRATION_STATES, string='Статус', default='confirmed',
-        required=True, readonly=True, copy=False)
+        required=True, readonly=True, copy=False,
+        group_expand='_expand_states')
     event_state = fields.Selection(
         related='event_id.state', string='Состояние мероприятия')
     event_date_start = fields.Datetime(
@@ -50,6 +51,9 @@ class UnivEventRegistration(models.Model):
         for reg in self:
             reg.display_name = '%s - %s' % (
                 reg.participant_id.name or '', reg.event_id.name or '')
+
+    def _expand_states(self, states, domain):
+        return [key for key, _label in REGISTRATION_STATES]
 
     # ---------- ограничения ----------
 
