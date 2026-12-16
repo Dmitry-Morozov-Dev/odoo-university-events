@@ -1,0 +1,13 @@
+digraph R {
+  graph [rankdir=LR, fontname="DejaVu Sans", dpi=200, nodesep=0.5, ranksep=1.0, pad=0.2];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#EAF1FB", color="#2F5D8C"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#44546F"];
+  start [shape=circle, label="", width=0.2, style=filled, fillcolor="#333333"];
+  c [label="Зарегистрирован\n(confirmed)"];
+  a [label="Присутствовал\n(attended)", fillcolor="#E3F4E6", color="#2E7D32"];
+  x [label="Отменена\n(cancelled)", fillcolor="#EEEEEE", color="#777777"];
+  start -> c [label=" регистрация\n(мероприятие в «Регистрация открыта»)"];
+  c -> a [label="Отметить присутствие\n(организатор, после закрытия регистрации)"];
+  c -> x [label="Отменить регистрацию\n(участник или организатор)"];
+  x -> c [label="Восстановить\n(организатор, регистрация открыта)", style=dashed];
+}

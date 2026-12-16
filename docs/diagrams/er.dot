@@ -1,0 +1,37 @@
+digraph ER {
+  graph [rankdir=LR, fontname="DejaVu Sans", dpi=200, nodesep=0.6, ranksep=1.1, pad=0.2];
+  node [shape=plaintext, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#44546F"];
+  users [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#5B6B8C">
+    <tr><td bgcolor="#DDE6F3"><b>res.users</b> (Пользователь)</td></tr>
+    <tr><td align="left">id: Integer, PK</td></tr>
+    <tr><td align="left">name: Char</td></tr>
+    <tr><td align="left">login: Char</td></tr>
+    <tr><td align="left">group_ids: Many2many (роли)</td></tr></table>>];
+  event [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2F5D8C">
+    <tr><td bgcolor="#C9DBF2"><b>univ.event</b> (Мероприятие)</td></tr>
+    <tr><td align="left">id: Integer, PK</td></tr>
+    <tr><td align="left">name: Char</td></tr>
+    <tr><td align="left">event_type: Selection</td></tr>
+    <tr><td align="left">date_start, date_end: Datetime</td></tr>
+    <tr><td align="left">location: Char</td></tr>
+    <tr><td align="left">seats_limit: Integer</td></tr>
+    <tr><td align="left">organizer_id: Many2one, FK</td></tr>
+    <tr><td align="left">state: Selection</td></tr>
+    <tr><td align="left"><i>registered_count: Integer (вычисл.)</i></td></tr>
+    <tr><td align="left"><i>seats_available: Integer (вычисл.)</i></td></tr>
+    <tr><td align="left"><i>fill_rate: Float (вычисл.)</i></td></tr>
+    <tr><td align="left">registration_ids: One2many</td></tr></table>>];
+  reg [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2F5D8C">
+    <tr><td bgcolor="#C9DBF2"><b>univ.event.registration</b> (Регистрация)</td></tr>
+    <tr><td align="left">id: Integer, PK</td></tr>
+    <tr><td align="left">event_id: Many2one, FK</td></tr>
+    <tr><td align="left">participant_id: Many2one, FK</td></tr>
+    <tr><td align="left">participant_type: Selection</td></tr>
+    <tr><td align="left">study_group: Char</td></tr>
+    <tr><td align="left">registration_date: Datetime</td></tr>
+    <tr><td align="left">state: Selection</td></tr></table>>];
+  users -> event [label="1 : N\norganizer_id", arrowhead=crow, arrowtail=tee, dir=both];
+  event -> reg [label="1 : N\nevent_id", arrowhead=crow, arrowtail=tee, dir=both];
+  users -> reg [label="1 : N\nparticipant_id", arrowhead=crow, arrowtail=tee, dir=both, constraint=false];
+}

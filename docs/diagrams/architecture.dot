@@ -1,0 +1,28 @@
+digraph A {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, nodesep=0.4, ranksep=0.45, dpi=200, pad=0.2];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#F4F6FA", color="#5B6B8C"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#44546F"];
+  user [label="Пользователь (браузер)\nучастник / организатор / администратор", fillcolor="#FFFFFF"];
+  subgraph cluster_pres { label="Уровень представления"; style="rounded,dashed"; color="#8A97B0"; fontname="DejaVu Sans";
+    web [label="Веб-клиент Odoo (OWL, JavaScript)\nвиды List, Form, Kanban, Search из XML"]; }
+  subgraph cluster_docker { label="Docker Compose: odoo-univ-events"; style="rounded"; color="#2F5D8C"; fontname="DejaVu Sans";
+    subgraph cluster_odoo { label="Контейнер odoo:19.0 (порт 8070 -> 8069)"; style="rounded,filled"; fillcolor="#EAF1FB"; color="#2F5D8C";
+      ctrl [label="HTTP / JSON-RPC / XML-RPC\nконтроллеры веб-клиента"];
+      subgraph cluster_mod { label="Модуль univ_events (/mnt/extra-addons)"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#2F5D8C";
+        models [label="models/\nuniv.event, univ.event.registration\nбизнес-логика, ограничения"];
+        sec [label="security/\nгруппы, ACL, Record Rules"];
+        views [label="views/\nвиды, действия, меню"];
+        tests [label="tests/\nTransactionCase"];
+      }
+      fw [label="Odoo Framework: ORM, Registry, Security, Controllers"];
+    }
+    db [label="Контейнер postgres:16\nбаза univ_events", shape=cylinder, fillcolor="#FFF6E5", color="#B07A1E"];
+    vol [label="Тома: db-data, odoo-data\n./addons -> /mnt/extra-addons\n./config -> /etc/odoo", shape=note, fillcolor="#FFFFFF"];
+  }
+  user -> web;
+  web -> ctrl [label=" HTTP / RPC"];
+  ctrl -> models; views -> web [style=dashed, label=" описание интерфейса"];
+  models -> fw; sec -> fw; tests -> models [style=dashed];
+  fw -> db [label=" SQL, транзакции"];
+  db -> vol [style=dotted, arrowhead=none];
+}

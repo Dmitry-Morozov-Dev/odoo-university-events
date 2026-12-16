@@ -1,0 +1,20 @@
+digraph S {
+  graph [rankdir=LR, fontname="DejaVu Sans", dpi=200, nodesep=0.5, ranksep=0.9, pad=0.2];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#EAF1FB", color="#2F5D8C"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#44546F"];
+  start [shape=circle, label="", width=0.2, style=filled, fillcolor="#333333"];
+  draft [label="Черновик\n(draft)"];
+  open [label="Регистрация открыта\n(open)", fillcolor="#E3F4E6", color="#2E7D32"];
+  closed [label="Регистрация закрыта\n(closed)", fillcolor="#FFF3DC", color="#B07A1E"];
+  done [label="Проведено\n(done)", fillcolor="#E9E3F5", color="#5E4B8B"];
+  cancel [label="Отменено\n(cancel)", fillcolor="#EEEEEE", color="#777777"];
+  start -> draft [label=" создание"];
+  draft -> open [label="Открыть регистрацию"];
+  open -> closed [label="Закрыть регистрацию"];
+  closed -> open [label="Возобновить регистрацию", style=dashed];
+  closed -> done [label="Мероприятие проведено"];
+  draft -> cancel [label="Отменить мероприятие"];
+  open -> cancel [label="Отменить мероприятие"];
+  closed -> cancel [label="Отменить мероприятие"];
+  cancel -> draft [label="Вернуть в черновик\n(только администратор)", style=dashed];
+}
