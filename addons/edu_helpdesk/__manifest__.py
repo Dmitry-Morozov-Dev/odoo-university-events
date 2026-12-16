@@ -1,0 +1,21 @@
+{
+    'name': 'Учебная служба поддержки',
+    'version': '19.0.1.0.0',
+    'summary': 'Обращения, категории и SLA',
+    'description': 'Учебный модуль службы технической поддержки (сквозной пример методических указаний)',
+    'author': 'Морозов Д.Д., ПРИм-126',
+    'category': 'Services',
+    'license': 'LGPL-3',
+    'depends': ['base'],
+    'data': [
+        'security/helpdesk_security.xml',
+        'security/ir.model.access.csv',
+        'data/category_data.xml',
+        'views/category_views.xml',
+        'views/ticket_views.xml',
+        'views/helpdesk_menus.xml',
+    ],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+}
