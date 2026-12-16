@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_helpdesk" model="res.groups.privilege">
+        <field name="name">Учебная служба поддержки</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+    <record id="group_helpdesk_user" model="res.groups">
+        <field name="name">Заявитель</field>
+        <field name="privilege_id" ref="privilege_helpdesk"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_helpdesk_specialist" model="res.groups">
+        <field name="name">Специалист</field>
+        <field name="privilege_id" ref="privilege_helpdesk"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_helpdesk_manager" model="res.groups">
+        <field name="name">Руководитель</field>
+        <field name="privilege_id" ref="privilege_helpdesk"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="rule_ticket_requester" model="ir.rule">
+        <field name="name">Свои обращения</field>
+        <field name="model_id" ref="model_edu_helpdesk_ticket"/>
+        <field name="domain_force">[('requester_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_helpdesk_user'))]"/>
+    </record>
+    <record id="rule_ticket_specialist" model="ir.rule">
+        <field name="name">Назначенные обращения</field>
+        <field name="model_id" ref="model_edu_helpdesk_ticket"/>
+        <field name="domain_force">[('assignee_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_helpdesk_specialist'))]"/>
+    </record>
+    <record id="rule_ticket_manager" model="ir.rule">
+        <field name="name">Все обращения</field>
+        <field name="model_id" ref="model_edu_helpdesk_ticket"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_helpdesk_manager'))]"/>
+    </record>
+</odoo>

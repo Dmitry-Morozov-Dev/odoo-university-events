@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ticket_user,ticket.user,model_edu_helpdesk_ticket,group_helpdesk_user,1,0,1,0
+access_ticket_specialist,ticket.specialist,model_edu_helpdesk_ticket,group_helpdesk_specialist,1,1,0,0
+access_ticket_manager,ticket.manager,model_edu_helpdesk_ticket,group_helpdesk_manager,1,1,1,0
+access_category_user,category.user,model_edu_helpdesk_category,group_helpdesk_user,1,0,0,0
+access_category_specialist,category.specialist,model_edu_helpdesk_category,group_helpdesk_specialist,1,0,0,0
+access_category_manager,category.manager,model_edu_helpdesk_category,group_helpdesk_manager,1,1,1,0

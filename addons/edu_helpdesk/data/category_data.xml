@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_software" model="edu.helpdesk.category">
+        <field name="name">Программное обеспечение</field>
+    </record>
+    <record id="category_hardware" model="edu.helpdesk.category">
+        <field name="name">Оборудование</field>
+    </record>
+    <record id="category_network" model="edu.helpdesk.category">
+        <field name="name">Сеть</field>
+    </record>
+    <record id="category_access" model="edu.helpdesk.category">
+        <field name="name">Управление доступом</field>
+    </record>
+</odoo>
