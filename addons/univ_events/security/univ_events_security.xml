@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_univ_events" model="res.groups.privilege">
+        <field name="name">Университетские мероприятия</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <!-- Роли: участник < организатор < администратор -->
+    <record id="group_univ_participant" model="res.groups">
+        <field name="name">Участник</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_univ_events"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_univ_organizer" model="res.groups">
+        <field name="name">Организатор</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_univ_events"/>
+        <field name="implied_ids" eval="[(4, ref('group_univ_participant'))]"/>
+    </record>
+    <record id="group_univ_admin" model="res.groups">
+        <field name="name">Администратор</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="privilege_univ_events"/>
+        <field name="implied_ids" eval="[(4, ref('group_univ_organizer'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Мероприятия -->
+    <record id="rule_event_participant_read" model="ir.rule">
+        <field name="name">Мероприятия: участник видит опубликованные</field>
+        <field name="model_id" ref="model_univ_event"/>
+        <field name="domain_force">[('state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('group_univ_participant'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_event_organizer_own" model="ir.rule">
+        <field name="name">Мероприятия: организатор управляет своими</field>
+        <field name="model_id" ref="model_univ_event"/>
+        <field name="domain_force">[('organizer_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_univ_organizer'))]"/>
+    </record>
+    <record id="rule_event_admin_all" model="ir.rule">
+        <field name="name">Мероприятия: администратор видит все</field>
+        <field name="model_id" ref="model_univ_event"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_univ_admin'))]"/>
+    </record>
+
+    <!-- Регистрации -->
+    <record id="rule_registration_participant_own" model="ir.rule">
+        <field name="name">Регистрации: участник видит свои</field>
+        <field name="model_id" ref="model_univ_event_registration"/>
+        <field name="domain_force">[('participant_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_univ_participant'))]"/>
+    </record>
+    <record id="rule_registration_organizer_events" model="ir.rule">
+        <field name="name">Регистрации: организатор видит регистрации своих мероприятий</field>
+        <field name="model_id" ref="model_univ_event_registration"/>
+        <field name="domain_force">[('event_id.organizer_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_univ_organizer'))]"/>
+    </record>
+    <record id="rule_registration_admin_all" model="ir.rule">
+        <field name="name">Регистрации: администратор видит все</field>
+        <field name="model_id" ref="model_univ_event_registration"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_univ_admin'))]"/>
+    </record>
+</odoo>

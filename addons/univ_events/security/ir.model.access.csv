@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_event_participant,univ.event.participant,model_univ_event,group_univ_participant,1,0,0,0
+access_event_organizer,univ.event.organizer,model_univ_event,group_univ_organizer,1,1,1,1
+access_event_admin,univ.event.admin,model_univ_event,group_univ_admin,1,1,1,1
+access_registration_participant,univ.event.registration.participant,model_univ_event_registration,group_univ_participant,1,1,1,0
+access_registration_organizer,univ.event.registration.organizer,model_univ_event_registration,group_univ_organizer,1,1,1,1
+access_registration_admin,univ.event.registration.admin,model_univ_event_registration,group_univ_admin,1,1,1,1
