@@ -184,18 +184,23 @@ class UnivEvent(models.Model):
 
     def action_open(self):
         self.write({'state': 'open'})
+        return True
 
     def action_close_registration(self):
         self.write({'state': 'closed'})
+        return True
 
     def action_done(self):
         self.write({'state': 'done'})
+        return True
 
     def action_cancel(self):
         self.write({'state': 'cancel'})
+        return True
 
     def action_draft(self):
         self.write({'state': 'draft'})
+        return True
 
     def action_register(self):
         """Регистрация текущего пользователя на мероприятие."""

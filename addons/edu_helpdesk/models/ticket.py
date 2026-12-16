@@ -120,15 +120,20 @@ class HelpdeskTicket(models.Model):
 
     def action_assign(self):
         self.write({'state': 'assigned'})
+        return True
 
     def action_start(self):
         self.write({'state': 'progress'})
+        return True
 
     def action_resolve(self):
         self.write({'state': 'resolved'})
+        return True
 
     def action_close(self):
         self.write({'state': 'closed'})
+        return True
 
     def action_reopen(self):
         self.write({'state': 'progress'})
+        return True

@@ -159,9 +159,12 @@ class UnivEventRegistration(models.Model):
 
     def action_cancel(self):
         self.write({'state': 'cancelled'})
+        return True
 
     def action_attend(self):
         self.write({'state': 'attended'})
+        return True
 
     def action_confirm(self):
         self.write({'state': 'confirmed'})
+        return True
