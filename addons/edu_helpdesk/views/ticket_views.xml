@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.list</field>
+        <field name="model">edu.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="sla_status == 'overdue'"
+                  decoration-success="state == 'resolved'">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="requester_id"/>
+                <field name="assignee_id"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="sla_deadline"/>
+                <field name="sla_status"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form</field>
+        <field name="model">edu.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Обращение">
+                <header>
+                    <button name="action_assign" type="object" string="Назначить"
+                            groups="edu_helpdesk.group_helpdesk_manager"
+                            invisible="state != 'new'"/>
+                    <button name="action_start" type="object" string="Начать работу"
+                            invisible="state != 'assigned'"/>
+                    <button name="action_resolve" type="object" string="Решено"
+                            invisible="state != 'progress'"/>
+                    <button name="action_close" type="object" string="Закрыть"
+                            groups="edu_helpdesk.group_helpdesk_manager"
+                            invisible="state != 'resolved'"/>
+                    <button name="action_reopen" type="object" string="Вернуть в работу"
+                            invisible="state != 'resolved'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="category_id"/>
+                        <field name="requester_id"/>
+                        <field name="assignee_id"
+                               groups="edu_helpdesk.group_helpdesk_manager"/>
+                        <field name="priority"/>
+                    </group>
+                    <group string="SLA">
+                        <field name="sla_deadline"/>
+                        <field name="resolved_at"/>
+                        <field name="sla_status"/>
+                    </group>
+                    <group string="Описание">
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ticket_kanban" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.kanban</field>
+        <field name="model">edu.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    quick_create="false" group_create="false">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="category_id"/>
+                        <field name="assignee_id"/>
+                        <field name="priority"/>
+                        <field name="sla_status"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.search</field>
+        <field name="model">edu.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="assignee_id"/>
+                <filter name="my_tickets" string="Мои обращения"
+                        domain="[('requester_id', '=', uid)]"/>
+                <filter name="assigned_to_me" string="Назначены мне"
+                        domain="[('assignee_id', '=', uid)]"/>
+                <filter name="critical" string="Критические"
+                        domain="[('priority', '=', 'critical')]"/>
+                <group>
+                    <filter name="group_state" string="Состояние"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_category" string="Категория"
+                            context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_tickets" model="ir.actions.act_window">
+        <field name="name">Обращения</field>
+        <field name="res_model">edu.helpdesk.ticket</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_helpdesk_root" name="Служба поддержки"
+              groups="group_helpdesk_user,group_helpdesk_specialist,group_helpdesk_manager"
+              web_icon="edu_helpdesk,static/description/icon.png"
+              sequence="10"/>
+    <menuitem id="menu_helpdesk_tickets" name="Обращения"
+              parent="menu_helpdesk_root" action="action_tickets" sequence="10"/>
+    <menuitem id="menu_helpdesk_categories" name="Категории"
+              parent="menu_helpdesk_root" action="action_categories"
+              groups="group_helpdesk_manager" sequence="20"/>
+</odoo>
