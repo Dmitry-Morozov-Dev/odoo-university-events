@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+backup/
+work/
+screenshots/
+*.zip
