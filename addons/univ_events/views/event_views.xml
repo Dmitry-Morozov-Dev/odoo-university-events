@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_univ_event_list" model="ir.ui.view">
+        <field name="name">univ.event.list</field>
+        <field name="model">univ.event</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'"
+                  decoration-success="state == 'open'"
+                  decoration-danger="state == 'open' and seats_available == 0">
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="date_start"/>
+                <field name="location"/>
+                <field name="organizer_id" widget="many2one_avatar_user"/>
+                <field name="seats_limit"/>
+                <field name="registered_count"/>
+                <field name="seats_available"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'open'"
+                       decoration-warning="state == 'closed'"
+                       decoration-primary="state == 'done'"
+                       decoration-muted="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_univ_event_form" model="ir.ui.view">
+        <field name="name">univ.event.form</field>
+        <field name="model">univ.event</field>
+        <field name="arch" type="xml">
+            <form string="Мероприятие">
+                <header>
+                    <button name="action_register" type="object" string="Зарегистрироваться"
+                            class="btn-primary"
+                            invisible="state != 'open' or is_registered or seats_available == 0"/>
+                    <button name="action_open" type="object" string="Открыть регистрацию"
+                            class="btn-primary"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state != 'draft'"/>
+                    <button name="action_close_registration" type="object"
+                            string="Закрыть регистрацию"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state != 'open'"/>
+                    <button name="action_open" type="object" string="Возобновить регистрацию"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state != 'closed'"/>
+                    <button name="action_done" type="object" string="Мероприятие проведено"
+                            class="btn-primary"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state != 'closed'"/>
+                    <button name="action_cancel" type="object" string="Отменить мероприятие"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state in ('done', 'cancel')"
+                            confirm="Отменить мероприятие? Все активные регистрации будут отменены."/>
+                    <button name="action_draft" type="object" string="Вернуть в черновик"
+                            groups="univ_events.group_univ_admin"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,open,closed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_registrations" type="object"
+                                class="oe_stat_button" icon="fa-users"
+                                groups="univ_events.group_univ_organizer">
+                            <field name="registered_count" widget="statinfo"
+                                   string="Регистрации"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Вы зарегистрированы"
+                            bg_color="text-bg-success" invisible="not is_registered"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Например: День открытых дверей"/></h1>
+                    </div>
+                    <group>
+                        <group string="Общие сведения">
+                            <field name="event_type"/>
+                            <field name="organizer_id" widget="many2one_avatar_user"/>
+                            <field name="location"/>
+                            <field name="is_registered" invisible="1"/>
+                        </group>
+                        <group string="Даты">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group string="Места">
+                            <field name="seats_limit"/>
+                            <field name="registered_count"/>
+                            <field name="seats_available"/>
+                            <field name="fill_rate" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Участники" name="registrations"
+                              groups="univ_events.group_univ_organizer">
+                            <field name="registration_ids" readonly="1">
+                                <list>
+                                    <field name="participant_id"/>
+                                    <field name="participant_type"/>
+                                    <field name="study_group"/>
+                                    <field name="registration_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'attended'"
+                                           decoration-info="state == 'confirmed'"
+                                           decoration-muted="state == 'cancelled'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Описание" name="description">
+                            <field name="description" placeholder="Программа мероприятия"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_univ_event_kanban" model="ir.ui.view">
+        <field name="name">univ.event.kanban</field>
+        <field name="model">univ.event</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    quick_create="false" group_create="false">
+                <field name="seats_limit"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="event_type"/>
+                        <field name="date_start"/>
+                        <field name="location" class="text-muted"/>
+                        <div>
+                            Места: <field name="registered_count"/> из <field name="seats_limit"/>
+                        </div>
+                        <field name="fill_rate" widget="progressbar"/>
+                        <footer>
+                            <field name="organizer_id" widget="many2one_avatar_user"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_univ_event_search" model="ir.ui.view">
+        <field name="name">univ.event.search</field>
+        <field name="model">univ.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="location"/>
+                <field name="organizer_id"/>
+                <filter name="my_events" string="Мои мероприятия"
+                        domain="[('organizer_id', '=', uid)]"/>
+                <filter name="registration_open" string="Регистрация открыта"
+                        domain="[('state', '=', 'open')]"/>
+                <filter name="has_seats" string="Есть свободные места"
+                        domain="[('state', '=', 'open'), ('seats_available', '>', 0)]"/>
+                <separator/>
+                <filter name="cancelled" string="Отмененные"
+                        domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter name="group_state" string="Состояние"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Тип"
+                            context="{'group_by': 'event_type'}"/>
+                    <filter name="group_organizer" string="Организатор"
+                            context="{'group_by': 'organizer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_univ_events" model="ir.actions.act_window">
+        <field name="name">Мероприятия</field>
+        <field name="res_model">univ.event</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_univ_event_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Создайте первое мероприятие</p>
+        </field>
+    </record>
+</odoo>

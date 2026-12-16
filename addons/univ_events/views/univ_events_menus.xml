@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_univ_events_root" name="Университетские мероприятия"
+              groups="group_univ_participant"
+              web_icon="univ_events,static/description/icon.png"
+              sequence="15"/>
+    <menuitem id="menu_univ_events" name="Мероприятия"
+              parent="menu_univ_events_root" action="action_univ_events" sequence="10"/>
+    <menuitem id="menu_univ_registrations" name="Регистрации"
+              parent="menu_univ_events_root" action="action_univ_registrations" sequence="20"/>
+</odoo>

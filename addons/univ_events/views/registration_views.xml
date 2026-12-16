@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_univ_registration_list" model="ir.ui.view">
+        <field name="name">univ.event.registration.list</field>
+        <field name="model">univ.event.registration</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'">
+                <field name="event_id"/>
+                <field name="event_date_start"/>
+                <field name="participant_id" widget="many2one_avatar_user"/>
+                <field name="participant_type"/>
+                <field name="study_group"/>
+                <field name="registration_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'attended'"
+                       decoration-info="state == 'confirmed'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_univ_registration_form" model="ir.ui.view">
+        <field name="name">univ.event.registration.form</field>
+        <field name="model">univ.event.registration</field>
+        <field name="arch" type="xml">
+            <form string="Регистрация">
+                <header>
+                    <button name="action_attend" type="object" string="Отметить присутствие"
+                            class="btn-primary"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state != 'confirmed' or event_state not in ('closed', 'done')"/>
+                    <button name="action_cancel" type="object" string="Отменить регистрацию"
+                            invisible="state != 'confirmed' or event_state == 'done'"/>
+                    <button name="action_confirm" type="object" string="Восстановить"
+                            groups="univ_events.group_univ_organizer"
+                            invisible="state != 'cancelled' or event_state != 'open'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Мероприятие">
+                            <field name="event_id" readonly="id"
+                                   options="{'no_create': True}"
+                                   domain="[('state', '=', 'open')]"/>
+                            <field name="event_date_start"/>
+                            <field name="event_state"/>
+                            <field name="organizer_id"/>
+                        </group>
+                        <group string="Участник">
+                            <field name="participant_id" readonly="id"
+                                   options="{'no_create': True}"/>
+                            <field name="participant_type"/>
+                            <field name="study_group"/>
+                            <field name="registration_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_univ_registration_kanban" model="ir.ui.view">
+        <field name="name">univ.event.registration.kanban</field>
+        <field name="model">univ.event.registration</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    quick_create="false" group_create="false">
+                <templates>
+                    <t t-name="card">
+                        <field name="participant_id" class="fw-bold"/>
+                        <field name="event_id"/>
+                        <field name="participant_type"/>
+                        <field name="study_group" class="text-muted"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_univ_registration_search" model="ir.ui.view">
+        <field name="name">univ.event.registration.search</field>
+        <field name="model">univ.event.registration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="participant_id"/>
+                <field name="event_id"/>
+                <field name="study_group"/>
+                <filter name="my_registrations" string="Мои регистрации"
+                        domain="[('participant_id', '=', uid)]"/>
+                <filter name="active_registrations" string="Активные"
+                        domain="[('state', '!=', 'cancelled')]"/>
+                <filter name="students" string="Студенты"
+                        domain="[('participant_type', '=', 'student')]"/>
+                <group>
+                    <filter name="group_event" string="Мероприятие"
+                            context="{'group_by': 'event_id'}"/>
+                    <filter name="group_state" string="Статус"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Категория участника"
+                            context="{'group_by': 'participant_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_univ_registrations" model="ir.actions.act_window">
+        <field name="name">Регистрации</field>
+        <field name="res_model">univ.event.registration</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_univ_registration_search"/>
+    </record>
+</odoo>
